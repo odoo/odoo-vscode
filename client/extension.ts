@@ -282,17 +282,17 @@ async function setStatusConfig(context: ExtensionContext) {
             if (Array.isArray(configEntry.addons_paths)) {
                 addonsPaths = configEntry.addons_paths.map(sourcedStringValue).filter(Boolean);
             }
-            tooltipMd += `**Odoo Path:** ${odooPath || 'Not set'}  \n`;
+            tooltipMd += `**Odoo Path:** ${odooPath ? escapeMarkdown(odooPath) : 'Not set'}  \n`;
             tooltipMd += `**Addons Paths:**  \n`
 
             if (addonsPaths.length > 0) {
                 for (const ap of addonsPaths) {
-                    tooltipMd += `  - ${ap}  \n`;
+                    tooltipMd += `  - ${escapeMarkdown(ap)}  \n`;
                 }
             } else {
                 tooltipMd += `  Not set  \n`;
             }
-            tooltipMd += `\n\n**Python Path:**  ${pythonPath || 'Not set'}  \n`;
+            tooltipMd += `\n\n**Python Path:**  ${pythonPath ? escapeMarkdown(pythonPath) : 'Not set'}  \n`;
             tooltipMd += `\n---\n`;
         }
         if (messages.length > 0) {
